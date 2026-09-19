@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CHAU KHANH QUAN aka QUANLORD — Portfolio</title>
+<meta name="description" content="Portfolio của CHAU KHANH QUAN aka QUANLORD — Independent Software Engineer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #efefef;
+    --navy: #34466c;
+    --navy-pill: #41507a;
+    --ink: #2f3a52;
+    --muted: #6b7180;
+    --faint: #7f8aa0;
+    --line: rgba(52, 70, 108, .14);
+    --r: 48px;                 /* bo góc lớn của hero */
+    --nw: 316px;               /* kích thước ô "Explore Portfolio" */
+    --nh: 112px;
+
+    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--navy);
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+
+  :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+
+  .ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .ico--sm { width: 13px; height: 13px; }
+
+  /* ───────────── HERO ───────────── */
+  .hero {
+    position: relative;
+    margin: 16px;
+    height: calc(100vh - 32px);
+    height: calc(100svh - 32px);
+    min-height: 620px;
+    border-radius: var(--r);
+    overflow: hidden;
+    isolation: isolate;
+    background: #c5d0e0 url("poster.jpg") center / cover no-repeat;
+  }
+  .hero__video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+
+  /* thanh trên cùng */
+  .bar {
+    position: absolute; z-index: 3; top: 0; left: 0; right: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 24px 40px 0 56px;
+  }
+  .logo {
+    justify-self: start;
+    font-size: 20px; font-weight: 500; letter-spacing: .01em;
+    color: var(--navy); text-decoration: none;
+  }
+  .nav { display: flex; gap: 38px; }
+  .nav a {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none;
+  }
+  .nav a:hover { color: var(--navy); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+
+  /* nút dạng viên thuốc + icon mũi tên */
+  .pill {
+    display: inline-flex; align-items: center;
+    border: 0; border-radius: 999px;
+    font-size: 15px; font-weight: 500; line-height: 1;
+    text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .pill__icon {
+    display: grid; place-items: center; flex: none;
+    border-radius: 50%;
+  }
+  .pill .ico { transition: transform .25s ease; }
+  .pill:hover .ico { transform: translate(2px, -2px); }
+
+  .pill--dark {
+    gap: 12px; padding: 8px 22px 8px 8px;
+    background: var(--navy-pill); color: #fff;
+  }
+  .pill--dark .pill__icon { width: 32px; height: 32px; background: rgba(255, 255, 255, .18); }
+  .pill--dark:focus-visible { outline-color: #fff; box-shadow: 0 0 0 5px var(--navy-pill); }
+
+  .pill--light {
+    gap: 10px; padding: 6px 18px 6px 6px;
+    background: #fff; color: var(--navy); font-size: 14px;
+  }
+  .pill--light .pill__icon { width: 30px; height: 30px; background: #eceef2; }
+
+  /* menu Contact Me */
+  .contact { position: relative; justify-self: end; }
+  .menu {
+    position: absolute; top: calc(100% + 12px); right: 0;
+    width: 312px; padding: 8px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .94);
+    -webkit-backdrop-filter: blur(20px) saturate(1.3);
+    backdrop-filter: blur(20px) saturate(1.3);
+    box-shadow: 0 18px 40px -20px rgba(38, 52, 86, .5);
+    opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .menu[data-open="true"] {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s;
+  }
+  .menu__row {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; padding: 10px 12px;
+    border: 0; border-radius: 16px; background: none;
+    text-align: left; text-decoration: none; cursor: pointer; color: var(--navy);
+  }
+  .menu__row:hover { background: rgba(52, 70, 108, .08); }
+  .menu__badge {
+    display: grid; place-items: center; flex: none;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); color: #fff;
+  }
+  .menu__badge svg { width: 20px; height: 20px; fill: currentColor; }
+  .menu__text { display: grid; gap: 3px; min-width: 0; flex: 1; }
+  .menu__text b { font-size: 15px; font-weight: 600; }
+  .menu__text small { font-size: 13px; color: var(--faint); overflow: hidden; text-overflow: ellipsis; }
+  .menu__act {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--mono); font-size: 12px; color: var(--navy);
+  }
+
+  /* tiêu đề lớn */
+  .hero__center {
+    position: absolute; z-index: 2;
+    top: clamp(150px, 24%, 260px); left: 50%;
+    transform: translateX(-50%);
+    width: max-content; max-width: calc(100% - 32px);
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(52px, 6vw, 108px);
+    font-weight: 800; letter-spacing: -.02em; line-height: 1;
+    white-space: nowrap; text-align: center;
+    background: linear-gradient(180deg, rgba(64, 70, 84, .92) 0%, rgba(64, 70, 84, .6) 55%, rgba(64, 70, 84, .16) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+  }
+  .aka {
+    display: flex; align-items: center; gap: 18px;
+    margin: clamp(28px, 5.4vw, 74px) 0 0;
+  }
+  .aka__line { flex: 1; height: 1px; background: rgba(52, 70, 108, .38); }
+  .aka__word { font-family: var(--serif); font-style: italic; font-size: 20px; color: rgba(52, 70, 108, .75); }
+  .aka__alias { font-family: var(--mono); font-size: 14px; font-weight: 500; letter-spacing: .12em; color: rgba(52, 70, 108, .8); }
+
+  /* một chuyển động khi tải trang */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); filter: blur(6px); } }
+  .title { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .aka   { animation: rise .9s cubic-bezier(.2, .7, .2, 1) .15s both; }
+
+  /* thẻ kính bên trái */
+  .stat {
+    position: absolute; z-index: 2; left: 40px; bottom: 43px;
+    width: 190px; padding: 20px;
+    border-radius: 28px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .16));
+    border: 1px solid rgba(255, 255, 255, .5);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    backdrop-filter: blur(16px) saturate(1.2);
+  }
+  .stat__num { margin: 0; font-size: 32px; font-weight: 500; line-height: 1; color: var(--navy); }
+  .stat__label { margin: 10px 0 16px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(52, 70, 108, .68); }
+
+  /* ô "Explore Portfolio" khoét ở góc dưới phải */
+  .notch {
+    position: absolute; z-index: 2; right: 0; bottom: 0;
+    width: var(--nw); height: var(--nh);
+    display: flex; align-items: center; gap: 20px;
+    padding: 0 24px 0 32px;
+    background: var(--bg);
+    border-top-left-radius: var(--r);
+    color: var(--navy); text-decoration: none;
+  }
+  .notch::before, .notch::after {
+    content: ""; position: absolute; pointer-events: none;
+    width: var(--r); height: var(--r);
+    background: radial-gradient(circle at 0 0, transparent calc(var(--r) - .5px), var(--bg) var(--r));
+  }
+  .notch::before { right: 0; bottom: 100%; }
+  .notch::after  { right: 100%; bottom: 0; }
+  .notch__btn {
+    display: grid; place-items: center; flex: none;
+    width: 56px; height: 56px; border-radius: 50%;
+    background: #e3e5ea; border: 1px solid rgba(52, 70, 108, .06);
+  }
+  .notch__btn .ico { width: 18px; height: 18px; transition: transform .25s ease; }
+  .notch:hover .notch__btn .ico { transform: translate(2px, -2px); }
+  .notch__text { display: grid; gap: 4px; }
+  .notch__text strong { font-size: 22px; font-weight: 400; line-height: 1.15; }
+  .notch__text small { display: inline-flex; align-items: center; gap: 4px; font-size: 14px; color: #7c8598; }
+
+  /* ───────────── ABOUT ───────────── */
+  .about { --n: 5; position: relative; height: calc(100vh * (1 + var(--n) * .6)); height: calc(100svh * (1 + var(--n) * .6)); }
+  .about__sticky {
+    position: sticky; top: 0;
+    height: 100vh; height: 100svh; min-height: 560px;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 40px;
+  }
+  .about__head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 36px; }
+  .about__title { margin: 0; font-size: clamp(34px, 3.4vw, 48px); font-weight: 400; letter-spacing: -.015em; line-height: 1.1; color: var(--navy); }
+  .counter { margin: 0; white-space: nowrap; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--faint); }
+
+  .about__grid { display: grid; grid-template-columns: minmax(280px, 620px) minmax(0, 1fr); gap: 60px; align-items: start; }
+
+  .chapters { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+  .chapter {
+    display: block; width: 100%;
+    margin: 0 0 0 -2px; padding: 11px 0 11px 28px;
+    border: 0; border-left: 2px solid transparent; background: none;
+    text-align: left; cursor: pointer;
+    color: var(--faint);
+    transition: color .25s ease, border-color .25s ease;
+  }
+  .chapter__top { display: flex; align-items: baseline; gap: 8px; }
+  .chapter__num { font-family: var(--mono); font-size: 12px; }
+  .chapter__title { font-size: 21px; font-weight: 500; letter-spacing: -.005em; }
+  .chapter__sub { display: block; margin: 4px 0 0 28px; font-size: 13px; color: inherit; }
+  .chapter:hover { color: var(--navy); }
+  .chapter[aria-current="true"] { color: var(--navy); border-left-color: var(--navy); }
+
+  .stage { display: flex; flex-direction: column; justify-content: space-between; min-height: 330px; }
+  .panels { display: grid; }
+  .panel {
+    grid-area: 1 / 1;
+    opacity: 0; visibility: hidden; transform: translateY(8px);
+    transition: opacity .4s ease, transform .4s ease, visibility 0s linear .4s;
+  }
+  .panel[data-active="true"] { opacity: 1; visibility: visible; transform: none; transition: opacity .4s ease .05s, transform .4s ease .05s, visibility 0s; }
+  .panel h3 { margin: 0 0 22px; font-size: clamp(28px, 2.6vw, 38px); font-weight: 400; letter-spacing: -.015em; line-height: 1.2; color: var(--navy); }
+  .panel p { margin: 0; max-width: 62ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.75; color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 12.5px; color: var(--faint); }
+
+  .stage__foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .hint { margin: 0; font-size: 13px; color: var(--faint); }
+  .track { flex: none; width: 96px; height: 3px; border-radius: 3px; background: rgba(52, 70, 108, .12); overflow: hidden; }
+  .track__fill { display: block; height: 100%; width: 20%; border-radius: 3px; background: var(--navy); transition: width .35s ease; }
+
+  /* ───────────── MOBILE / TABLET ───────────── */
+  @media (max-width: 860px) {
+    :root { --r: 32px; --nw: 170px; --nh: 84px; }
+
+    .bar { grid-template-columns: 1fr auto; row-gap: 14px; padding: 20px 20px 0 24px; }
+    .logo { font-size: 18px; }
+    .nav { grid-column: 1 / -1; grid-row: 2; gap: 22px; }
+    .nav a { font-size: 14px; }
+    .pill--dark { padding: 6px 16px 6px 6px; gap: 10px; font-size: 14px; }
+    .pill--dark .pill__icon { width: 30px; height: 30px; }
+    .menu { width: min(312px, calc(100vw - 56px)); }
+
+    .hero__center { top: 27%; }
+    .title { font-size: clamp(36px, 10.5vw, 84px); white-space: normal; text-wrap: balance; }
+    .aka { margin-top: 26px; gap: 12px; }
+    .aka__alias { font-size: 12px; }
+
+    .stat { left: 12px; bottom: 12px; width: 160px; padding: 14px; border-radius: 22px; }
+    .stat__num { font-size: 26px; }
+    .stat__label { margin: 8px 0 12px; font-size: 10px; }
+    .pill--light { font-size: 12.5px; gap: 6px; padding: 4px 10px 4px 4px; }
+    .pill--light .pill__icon { width: 24px; height: 24px; }
+
+    .notch { gap: 10px; padding: 0 14px 0 20px; }
+    .notch__btn { width: 40px; height: 40px; }
+    .notch__btn .ico { width: 15px; height: 15px; }
+    .notch__text strong { font-size: 15px; line-height: 1.2; }
+    .notch__text small { display: none; }
+
+    .about__sticky { padding: 0 20px; justify-content: flex-start; padding-top: 72px; }
+    .about__head { margin-bottom: 20px; }
+    .about__grid { grid-template-columns: 1fr; gap: 22px; }
+    .chapter { padding: 7px 0 7px 18px; }
+    .chapter__title { font-size: 17px; }
+    .chapter__sub { display: none; }
+    .stage { min-height: 0; }
+    .panel h3 { margin-bottom: 12px; }
+    .stage__foot { margin-top: 24px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .title, .aka { animation: none; }
+    .panel, .panel[data-active="true"], .menu, .menu[data-open="true"], .track__fill, .pill .ico, .notch__btn .ico { transition: none; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- ═════════════ HERO ═════════════ -->
+<header class="hero" id="top">
+  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true">
+    <source src="hero.mp4" type="video/mp4">
+  </video>
+
+  <div class="bar">
+    <a class="logo" href="#top">QUANLORD</a>
+
+    <nav class="nav" aria-label="Menu chính">
+      <a href="#about">About</a>
+      <a href="#projects">Projects
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </a>
+    </nav>
+
+    <div class="contact">
+      <button class="pill pill--dark" id="contactBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="contactMenu">
+        <span class="pill__icon">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </span>
+        Contact Me
+      </button>
+
+      <div class="menu" id="contactMenu" data-open="false">
+        <a class="menu__row" href="https://facebook.com/quanlord2" target="_blank" rel="noopener noreferrer">
+          <span class="menu__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.200-.1-2.300-.1-2.300 0-3.900 1.400-3.900 4v2.200H7.900v3h2.600V21h3.100Z"/></svg>
+          </span>
+          <span class="menu__text"><b>Facebook</b><small>facebook.com/quanlord2</small></span>
+          <span class="menu__act">Mở
+            <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+          </span>
+        </a>
+
+        <button class="menu__row" type="button" id="copyDiscord" data-copy="choking_owner">
+          <span class="menu__badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M18.900 6.100A15.700 15.700 0 0 0 15.100 5l-.5 1a14.500 14.500 0 0 0-5.200 0L8.900 5a15.700 15.700 0 0 0-3.800 1.100C2.700 9.700 2 13.200 2.300 16.700c1.600 1.200 3.100 1.900 4.600 2.400l1-1.600c-.6-.2-1.100-.5-1.600-.8l.4-.3c3 1.400 6.300 1.400 9.300 0l.4.300c-.5.300-1.100.6-1.600.8l1 1.600c1.500-.5 3-1.200 4.600-2.400.4-4.100-.7-7.500-2.900-10.600ZM9.500 14.500c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800-.7 1.800-1.600 1.800Zm5 0c-.9 0-1.600-.8-1.600-1.800s.7-1.800 1.600-1.800 1.600.8 1.600 1.800-.7 1.800-1.600 1.800Z"/></svg>
+          </span>
+          <span class="menu__text"><b>Discord</b><small>choking_owner</small></span>
+          <span class="menu__act" id="copyLabel" aria-live="polite">Copy</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__center">
+    <h1 class="title">CHAU KHANH QUAN</h1>
+    <p class="aka" aria-label="còn được biết đến là QUANLORD">
+      <span class="aka__line" aria-hidden="true"></span>
+      <span class="aka__word">aka</span>
+      <span class="aka__line" aria-hidden="true"></span>
+      <span class="aka__alias">QUANLORD</span>
+    </p>
+  </div>
+
+  <aside class="stat">
+    <p class="stat__num">20+</p>
+    <p class="stat__label">Projects delivered</p>
+    <a class="pill pill--light" href="#projects">
+      <span class="pill__icon">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+      </span>
+      View Projects
+    </a>
+  </aside>
+
+  <a class="notch" href="#about">
+    <span class="notch__btn">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+    </span>
+    <span class="notch__text">
+      <strong>Explore Portfolio</strong>
+      <small>Tech Stack &amp; Bio
+        <svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </small>
+    </span>
+  </a>
+</header>
+
+<!-- ═════════════ ABOUT ═════════════ -->
+<main>
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="about__sticky">
+      <div class="about__head">
+        <h2 class="about__title" id="aboutTitle">Who is QUANLORD?</h2>
+        <p class="counter" aria-hidden="true"><span id="cur">01</span> / <span id="total">05</span></p>
+      </div>
+
+      <div class="about__grid">
+        <ul class="chapters" id="chapters"></ul>
+
+        <div class="stage">
+          <div class="panels" id="panels"></div>
+          <div class="stage__foot">
+            <p class="hint">Click left menu or scroll to explore chapters</p>
+            <span class="track" aria-hidden="true"><span class="track__fill" id="fill"></span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ═════════════ NỘI DUNG PHẦN "WHO IS" — sửa tại đây ═════════════ */
+const CHAPTERS = [
+  {
+    title: "The Story of QUANLORD",
+    sub: "Chau Khanh Quan — Independent Software Engineer",
+    heading: "Driven by Curiosity & Code Architecture",
+    body: "I'm Chau Khanh Quan (QUANLORD), an independent software engineer based in Vietnam. My journey started with a deep curiosity for how complex digital systems operate under the hood — turning challenging technical problems into clean, scalable software architecture.",
+    tags: ["QUANLORD", "Vietnam", "SystemArchitect", "Developer"]
+  },
+  {
+    title: "Engineering Philosophy",
+    sub: "Modularity, Clean Logic & High Performance",
+    heading: "Small Parts, Clear Boundaries",
+    body: "I build software as small, well-named modules that each do one job and can be tested on their own. Clean logic comes first; performance work follows measurement, so every optimization is one I can explain and defend.",
+    tags: ["Modularity", "CleanLogic", "Performance"]
+  },
+  {
+    title: "Game Engine Architecture",
+    sub: "CS2, CS:GO, Minecraft & GTA V FiveM",
+    heading: "Systems That Run Inside Game Engines",
+    body: "From server-side plugins to gameplay frameworks, I work with the engines and modding platforms behind CS2, CS:GO, Minecraft and GTA V FiveM — designing systems that stay stable under real player load and are simple for others to extend.",
+    tags: ["CS2", "CSGO", "Minecraft", "FiveM"]
+  },
+  {
+    title: "Cloud & Full-Stack Systems",
+    sub: "Next.js, Microservices & DevOps Pipelines",
+    heading: "From Interface to Infrastructure",
+    body: "I take a product from the browser to the server: Next.js front ends, microservices behind clean APIs, and DevOps pipelines that ship changes safely and repeatably.",
+    tags: ["Nextjs", "Microservices", "DevOps", "Cloud"]
+  },
+  {
+    title: "Creative Motion & WebGL",
+    sub: "Three.js, Interactive Graphics & Motion Design",
+    heading: "Interfaces That Move With Intent",
+    body: "I use Three.js and WebGL to build interactive scenes, and motion design to make interfaces feel responsive rather than decorative — every animation is there to show what changed.",
+    tags: ["Threejs", "WebGL", "MotionDesign"]
+  }
+];
+
+/* ═════════════ VIDEO NỀN ═════════════ */
+const video = document.querySelector(".hero__video");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (reduceMotion.matches) {
+  video.removeAttribute("autoplay");
+  video.pause();
+} else {
+  const p = video.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
+/* ═════════════ MENU CONTACT ME ═════════════ */
+const contactBtn = document.getElementById("contactBtn");
+const menu = document.getElementById("contactMenu");
+
+function setMenu(open) {
+  menu.dataset.open = String(open);
+  contactBtn.setAttribute("aria-expanded", String(open));
+}
+contactBtn.addEventListener("click", () => setMenu(menu.dataset.open !== "true"));
+document.addEventListener("click", (e) => {
+  if (!menu.contains(e.target) && !contactBtn.contains(e.target)) setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && menu.dataset.open === "true") { setMenu(false); contactBtn.focus(); }
+});
+
+/* Copy Discord */
+const copyBtn = document.getElementById("copyDiscord");
+const copyLabel = document.getElementById("copyLabel");
+let copyTimer;
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (_) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
+    document.body.appendChild(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    ta.remove();
+    return ok;
+  }
+}
+copyBtn.addEventListener("click", async () => {
+  const ok = await copyText(copyBtn.dataset.copy);
+  copyLabel.textContent = ok ? "Đã copy" : "Copy thủ công";
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { copyLabel.textContent = "Copy"; }, 1800);
+});
+
+/* ═════════════ PHẦN "WHO IS" — cuộn để đổi chương ═════════════ */
+const about = document.getElementById("about");
+const list = document.getElementById("chapters");
+const panels = document.getElementById("panels");
+const cur = document.getElementById("cur");
+const total = document.getElementById("total");
+const fill = document.getElementById("fill");
+const N = CHAPTERS.length;
+const pad = (n) => String(n).padStart(2, "0");
+
+about.style.setProperty("--n", N);
+total.textContent = pad(N);
+
+CHAPTERS.forEach((c, i) => {
+  const li = document.createElement("li");
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "chapter";
+  btn.innerHTML =
+    '<span class="chapter__top"><span class="chapter__num"></span><span aria-hidden="true">–</span><span class="chapter__title"></span></span>' +
+    '<span class="chapter__sub"></span>';
+  btn.querySelector(".chapter__num").textContent = pad(i + 1);
+  btn.querySelector(".chapter__title").textContent = c.title;
+  btn.querySelector(".chapter__sub").textContent = c.sub;
+  btn.addEventListener("click", () => goTo(i));
+  li.appendChild(btn);
+  list.appendChild(li);
+
+  const panel = document.createElement("article");
+  panel.className = "panel";
+  panel.innerHTML = "<h3></h3><p></p><ul class='tags'></ul>";
+  panel.querySelector("h3").textContent = c.heading;
+  panel.querySelector("p").textContent = c.body;
+  const tagList = panel.querySelector(".tags");
+  c.tags.forEach((t) => {
+    const s = document.createElement("li");
+    s.textContent = "# " + t;
+    tagList.appendChild(s);
+  });
+  panels.appendChild(panel);
+});
+
+const buttons = [...list.querySelectorAll(".chapter")];
+const panelEls = [...panels.children];
+let active = -1;
+
+function setActive(i) {
+  if (i === active) return;
+  active = i;
+  buttons.forEach((b, k) => b.setAttribute("aria-current", String(k === i)));
+  panelEls.forEach((p, k) => {
+    p.dataset.active = String(k === i);
+    p.setAttribute("aria-hidden", String(k !== i));
+  });
+  cur.textContent = pad(i + 1);
+  fill.style.width = ((i + 1) / N) * 100 + "%";
+}
+
+function sectionMetrics() {
+  const top = about.getBoundingClientRect().top + window.scrollY;
+  return { top, span: about.offsetHeight - window.innerHeight };
+}
+
+function goTo(i) {
+  const { top, span } = sectionMetrics();
+  window.scrollTo({
+    top: top + ((i + 0.5) / N) * span,
+    behavior: reduceMotion.matches ? "auto" : "smooth"
+  });
+}
+
+let ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const { top, span } = sectionMetrics();
+    const p = Math.min(1, Math.max(0, (window.scrollY - top) / span));
+    setActive(Math.min(N - 1, Math.floor(p * N)));
+    ticking = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll);
+setActive(0);
+onScroll();
+</script>
+</body>
+</html>
