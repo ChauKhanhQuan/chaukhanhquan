@@ -13,7 +13,7 @@
 <meta name="description" content="Portfolio của CHAU KHANH QUAN aka QUANLORD — Independent Software Engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -28,7 +28,7 @@
     --nw: 316px;               /* kích thước ô "Explore Portfolio" */
     --nh: 112px;
 
-    --font: -apple-system, BlinkMacSystemFont, "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif;
+    --font: "Inter", "Segoe UI", Roboto, sans-serif;
     --serif: var(--font);
     --mono: var(--font);
   }
@@ -61,7 +61,7 @@
     border-radius: var(--r);
     overflow: hidden;
     isolation: isolate;
-    background: #c5d0e0 url("poster.jpg") center / cover no-repeat;
+    background: #eceef2; /* nền trơn lúc mở đầu, ảnh hiện cùng video */
   }
   .hero__video {
     position: absolute; inset: 0;
@@ -583,6 +583,58 @@
   @media (max-width: 860px) { .logo { font-size: 16px; min-height: 44px; padding-right: 14px; } .logo__mark { width: 34px; height: 34px; } }
   @media (prefers-reduced-motion: reduce) { .logo, .logo__tail { transition: none; } .logo:hover, .logo:active, .logo:hover .logo__tail { transform: none; } }
   img.logo__mark { object-fit: cover; border: 2px solid #fff; box-shadow: 0 4px 10px -4px rgba(38,52,86,.6); }
+
+  /* ── Màn mở đầu: menu → tên trượt lên → nền video ── */
+  .title { animation: titleUp 1.1s var(--ease) .8s both; }
+  .title .ch { animation: none; }
+  @keyframes titleUp { from { transform: translateY(70%); clip-path: inset(-10% -5% 100% -5%); } to { transform: none; clip-path: inset(-10% -5% -10% -5%); } }
+  .aka { animation-delay: 1.15s; }
+  .aka__line { animation-delay: 1.3s; }
+  .stat, .notch { animation-delay: 1.1s; }
+  /* ── Skills dạng tab ── */
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .tab { border: 0; border-radius: 99px; padding: 10px 18px; background: #f7f7f8; color: var(--navy); font: 500 14px var(--font); cursor: pointer; }
+  .tab[aria-selected="true"] { background: var(--navy); color: #fff; }
+  .skill.deck { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; align-items: center; min-height: 300px; padding: clamp(28px, 5vw, 64px); }
+  .deck > * { transition: opacity .35s ease, transform .35s var(--ease); }
+  .deck.is-out > * { opacity: 0; transform: translateY(12px); }
+  .deck__big { font-size: clamp(36px, 5vw, 64px); font-weight: 700; letter-spacing: -.03em; line-height: 1.05; color: var(--navy); text-align: center; }
+  .deck .skill__title { margin: 0; }
+  @media (max-width: 700px) { .skill.deck { grid-template-columns: 1fr; min-height: 420px; } }
+  @media (prefers-reduced-motion: reduce) { .title, .stat, .notch, .aka { animation: none !important; } .deck > * { transition: none; } }
+  #skills { height: 340vh; padding-top: 0; margin-top: clamp(80px, 11vw, 150px); }
+  .pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; }
+  @media (max-width: 700px) { .pin .sec__head { margin-bottom: 20px; } .pin .sec__meta { display: none; } .skill.deck { min-height: 0; gap: 16px; } }
+  /* ── Skills theo mẫu ── */
+  #skills { --m: "JetBrains Mono", ui-monospace, monospace; max-width: 1620px; }
+  .pin .sec__head { margin: 0; } .pin .sec__meta { display: none; }
+  .pin > .reveal { display: contents; }
+  .pin { display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: center; gap: 40px 20px; }
+  .pin .sec__title { font-weight: 500; }
+  .tabs { justify-self: end; margin: 0; padding: 6px; gap: 4px; background: #fdfdfd; border-radius: 20px; }
+  .tab { background: none; font-size: 13px; padding: 9px 16px; color: #6b7392; }
+  .tab b { font-family: var(--m); margin-right: 8px; }
+  .skill.deck { grid-column: 1 / -1; margin: 0 72px; grid-template-columns: 1fr 1.55fr; grid-template-rows: auto 1fr auto; gap: 0; min-height: 450px; padding: 40px 40px 34px; background: #fff; border-radius: 18px; }
+  .deck__tag, .deck__cap, .deck__foot { margin: 0; font: 400 11.5px var(--m); letter-spacing: .1em; text-transform: uppercase; color: #737a98; }
+  .deck__tag { grid-column: 1 / -1; font-weight: 700; }
+  .deck__left { text-align: center; padding: 0 24px; }
+  .deck__big { margin: 0; font: 700 clamp(38px, 4.6vw, 70px)/1.05 var(--m); letter-spacing: -.02em; word-spacing: 100vw; }
+  .deck__cap { margin-top: 14px; }
+  .deck__body { border-left: 1px solid var(--line); padding-left: 48px; }
+  .deck__title { margin: 0; font-size: clamp(28px, 3.2vw, 48px); font-weight: 500; line-height: 1.25; letter-spacing: -.02em; color: var(--navy); }
+  .deck__desc { margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted); }
+  .deck .chips li { background: #f1f2f6; }
+  .deck__foot { grid-column: 1 / -1; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 20px; }
+  .deck__foot b { color: var(--navy); }
+  .srail { position: absolute; top: 50%; translate: 0 -20%; height: 340px; width: 48px; display: flex; flex-direction: column; align-items: center; gap: 14px; font: 700 10px var(--m); color: var(--navy); }
+  .srail--l { left: 20px; } .srail--r { right: 20px; }
+  .srail i { flex: 1; width: 3px; border-radius: 3px; background: linear-gradient(var(--navy) 0 0) top / 100% calc(var(--q, 0) * 100%) no-repeat, var(--line); }
+  @media (max-width: 900px) {
+    .pin { grid-template-columns: 1fr; gap: 16px; } .tabs { justify-self: start; } .srail { display: none; }
+    .skill.deck { margin: 0; grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; padding: 22px; gap: 14px; }
+    .deck__big { font-size: 34px; word-spacing: normal; } .deck__cap { margin-top: 6px; }
+    .deck__body { border: 0; padding: 0; } .deck__title { font-size: 22px; } .deck__desc { margin-top: 8px; font-size: 14px; }
+  }
 </style>
 </head>
 
@@ -709,8 +761,12 @@
   </section>
 
   <section class="sec" id="skills" aria-labelledby="st">
+    <div class="pin">
     <div class="sec__head reveal"><h2 class="sec__title" id="st">Skills &amp; Tech Stack</h2><p class="sec__meta">Tools I use</p></div>
-    <div class="skills" id="skillGrid"></div>
+    <div class="reveal"><div class="tabs" id="skillTabs" role="tablist" aria-label="Nhóm kỹ năng"></div><div class="skill deck" id="skillDeck" role="tabpanel"></div>
+<div class="srail srail--l" aria-hidden="true"><span>TOP</span><i></i><span class="pct"></span></div>
+<div class="srail srail--r" aria-hidden="true"><span class="pct"></span><i></i><span>BTM</span></div></div>
+    </div>
   </section>
 
   <section class="sec" id="experience" aria-labelledby="et">
@@ -795,7 +851,8 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => {
 });
 
 /* video hiện dần khi có khung hình đầu */
-const showVideo = () => hero.classList.add("is-playing");
+/* đợi tên hiện xong rồi mới lộ nền */
+const showVideo = () => setTimeout(() => hero.classList.add("is-playing"), reduceMotion.matches ? 0 : Math.max(0, 2000 - performance.now()));
 video.addEventListener("loadeddata", showVideo, { once: true });
 video.addEventListener("playing", showVideo, { once: true });
 setTimeout(showVideo, 2500);
@@ -1012,14 +1069,55 @@ PROJECTS.forEach((pr, i) => {
   document.getElementById("cards").append(el);
 });
 
-SKILLS.forEach((g, i) => {
-  const el = mk("div", "skill reveal");
-  el.style.setProperty("--d", i * 0.08 + "s");
-  const ul = mk("ul", "chips");
-  g.items.forEach((x) => ul.append(mk("li", null, x)));
-  el.append(mk("span", "card__num", pad(i + 1)), mk("h3", "skill__title", g.title), ul);
-  document.getElementById("skillGrid").append(el);
+/* [chữ lớn, chú thích, nhãn góc, tiêu đề, mô tả] */
+const SKILL_INFO = [
+  ["Clean Code", "Six languages", "Languages", "Programming Languages", "The languages I write in, from game plugins to web apps."],
+  ["Multi Game", "Plugins and frameworks", "Game systems", "Game Plugin & Framework Development", "Server-side plugins and gameplay systems for the engines and modding platforms below."],
+  ["Full Stack", "Browser to server", "Web systems", "Web & Cloud Architecture", "Front ends, services and delivery pipelines, from the interface to deployment."],
+  ["Web Motion", "3D and animation", "Interactive motion", "Motion & 3D Web Graphics", "Interactive scenes and animation built with WebGL."]
+];
+const deck = document.getElementById("skillDeck");
+const skillSec = document.getElementById("skills");
+const tabs = SKILLS.map((g, i) => {
+  const t = mk("button", "tab");
+  t.append(mk("b", null, "0" + (i + 1)), g.title);
+  t.type = "button"; t.setAttribute("role", "tab");
+  t.addEventListener("click", () => {
+    const y = skillSec.offsetTop + (skillSec.offsetHeight - innerHeight) * (i + .5) / SKILLS.length;
+    if (lenis) lenis.scrollTo(y); else window.scrollTo({ top: y });
+  });
+  document.getElementById("skillTabs").append(t);
+  return t;
 });
+let current = 0, swap;
+const draw = () => {
+  const g = SKILLS[current], [big, cap, tag, head, desc] = SKILL_INFO[current], n = "0" + (current + 1);
+  const left = mk("div", "deck__left"), body = mk("div", "deck__body"), ul = mk("ul", "chips"), foot = mk("div", "deck__foot");
+  g.items.forEach((x) => ul.append(mk("li", null, x)));
+  left.append(mk("p", "deck__big", big), mk("p", "deck__cap", cap));
+  body.append(mk("h3", "deck__title", head), mk("p", "deck__desc", desc), ul);
+  foot.append(mk("span", null, "Tech stack"), mk("b", null, "Page " + n + " / 0" + SKILLS.length));
+  deck.replaceChildren(mk("p", "deck__tag", n + " — " + tag), left, body, foot);
+  deck.classList.remove("is-out");
+};
+const mark = () => tabs.forEach((t, i) => t.setAttribute("aria-selected", i === current));
+function pick(i) {
+  current = i; mark(); clearTimeout(swap);
+  deck.classList.add("is-out");
+  swap = setTimeout(draw, reduceMotion.matches ? 0 : 300);
+}
+mark(); draw();
+/* đổi tab theo vị trí cuộn */
+const onSkillScroll = () => {
+  const p = -skillSec.getBoundingClientRect().top / (skillSec.offsetHeight - innerHeight);
+  const i = Math.max(0, Math.min(SKILLS.length - 1, Math.floor(p * SKILLS.length)));
+  const q = Math.max(0, Math.min(1, p));
+  skillSec.style.setProperty("--q", q);
+  skillSec.querySelectorAll(".pct").forEach((e) => (e.textContent = Math.round(q * 100) + "%"));
+  if (i !== current) pick(i);
+};
+addEventListener("scroll", onSkillScroll, { passive: true });
+onSkillScroll();
 
 EXPERIENCE.forEach((x) => {
   const el = mk("article", "job reveal");
