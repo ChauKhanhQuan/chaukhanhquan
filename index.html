@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta property="og:title" content="Quanlord.dev">
+<meta property="og:description" content="Portfolio của Chau Khanh Quan, Independent Software Engineer.">
+<meta property="og:image" content="poster.jpg">
 <title>Quanlord.dev</title>
 <link rel="icon" href="favicon.png" type="image/png">
 <meta name="theme-color" content="#efefef">
@@ -10,7 +13,7 @@
 <meta name="description" content="Portfolio của CHAU KHANH QUAN aka QUANLORD — Independent Software Engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -18,16 +21,16 @@
     --navy: #34466c;
     --navy-pill: #41507a;
     --ink: #2f3a52;
-    --muted: #6b7180;
-    --faint: #7f8aa0;
+    --muted: #555c6d;
+    --faint: #56607a;
     --line: rgba(52, 70, 108, .14);
     --r: 48px;                 /* bo góc lớn của hero */
     --nw: 316px;               /* kích thước ô "Explore Portfolio" */
     --nh: 112px;
 
-    --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font: -apple-system, BlinkMacSystemFont, "Be Vietnam Pro", "Segoe UI", Roboto, sans-serif;
+    --serif: var(--font);
+    --mono: var(--font);
   }
 
   * { box-sizing: border-box; }
@@ -389,44 +392,54 @@
   }
   @media (max-width: 560px) { .cards, .skills { grid-template-columns: 1fr; } .card { min-height: 0; } }
 
-  /* ───────────── LIQUID GLASS ───────────── */
-  main { position: relative; background:
-    radial-gradient(38vw 38vw at 92% 12%, rgba(143, 168, 216, .6), transparent 70%),
-    radial-gradient(34vw 34vw at 6% 30%, rgba(230, 200, 138, .5), transparent 70%),
-    radial-gradient(42vw 42vw at 80% 52%, rgba(185, 181, 224, .55), transparent 70%),
-    radial-gradient(36vw 36vw at 10% 74%, rgba(143, 168, 216, .55), transparent 70%),
-    radial-gradient(40vw 40vw at 88% 92%, rgba(230, 200, 138, .34), transparent 70%); }
-  .card, .skill, .nav { position: relative; }
-  .card, .skill, .stat, .menu, .nav {
-    background: linear-gradient(135deg, rgba(255, 255, 255, .56), rgba(255, 255, 255, .2));
-    -webkit-backdrop-filter: blur(18px) saturate(1.8); backdrop-filter: blur(18px) saturate(1.8);
-    border: 1px solid rgba(255, 255, 255, .5);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), inset 0 0 24px rgba(255, 255, 255, .16), 0 22px 40px -26px rgba(38, 52, 86, .5);
+  /* ───────────── LIQUID GLASS (một nguồn duy nhất) ───────────── */
+  :root {
+    --g-fill: linear-gradient(180deg, rgba(255,255,255,.38), rgba(255,255,255,.1) 55%), rgba(150,175,225,.1);
+    --g-blur: blur(10px) saturate(1.9) brightness(1.05);
+    --g-edge: inset 0 0 0 1px rgba(255,255,255,.34), inset 1.5px 1.5px 1px -1px #fff,
+      inset -1.5px -1.5px 1px -1px rgba(255,255,255,.75), inset 0 0 22px 2px rgba(255,255,255,.2);
+    --g-shadow: 0 14px 36px -16px rgba(38,52,86,.4);
   }
-  .card::before, .skill::before, .stat::before, .menu::before, .nav::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 62%, rgba(255, 255, 255, .7));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude;
+  main { position: relative; background:
+    radial-gradient(38vw 38vw at 92% 12%, rgba(143,168,216,.6), transparent 70%),
+    radial-gradient(34vw 34vw at 6% 30%, rgba(230,200,138,.5), transparent 70%),
+    radial-gradient(42vw 42vw at 80% 52%, rgba(185,181,224,.55), transparent 70%),
+    radial-gradient(36vw 36vw at 10% 74%, rgba(143,168,216,.55), transparent 70%),
+    radial-gradient(40vw 40vw at 88% 92%, rgba(230,200,138,.34), transparent 70%); }
+  .card, .skill, .nav { position: relative; }
+  .card, .skill, .stat, .menu, .nav, .dock {
+    background: var(--g-fill); border: 0; box-shadow: var(--g-edge), var(--g-shadow);
+    -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
   }
   .card::after, .skill::after, .stat::after, .menu::after, .nav::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .4s ease;
-    background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 0%), rgba(255, 255, 255, .24), transparent 62%);
+    background: radial-gradient(240px circle at var(--mx,50%) var(--my,0%), rgba(255,255,255,.3), transparent 62%);
   }
   .card:hover::after, .skill:hover::after, .stat:hover::after, .menu:hover::after, .nav:hover::after { opacity: 1; }
-  .menu { background: linear-gradient(135deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .74)); }
-  .card.in:hover { background: linear-gradient(135deg, rgba(255, 255, 255, .78), rgba(255, 255, 255, .34)); }
-  .card__go, .chips li { background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); box-shadow: inset 0 1px 0 #fff; }
+  .menu { background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(255,255,255,.72)); }
+  .card.in:hover { background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(255,255,255,.16) 55%), rgba(150,175,225,.14); }
+  .card__go, .chips li { background: rgba(255,255,255,.62); border: 1px solid rgba(255,255,255,.85); }
   .nav { gap: 2px; padding: 5px; border-radius: 999px; }
-  .nav a { z-index: 1; padding: 9px 16px; border-radius: 999px; transition: background .3s ease; }
+  .nav a { z-index: 1; min-height: 40px; padding: 9px 16px; border-radius: 999px; }
   .nav a::after { display: none; }
-  .nav a:hover { background: rgba(255, 255, 255, .6); }
-  .pill--dark { background: linear-gradient(135deg, rgba(72, 88, 130, .96), rgba(48, 64, 102, .84)); -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .38), inset 0 -1px 0 rgba(0, 0, 0, .14), 0 10px 24px -14px rgba(38, 52, 86, .8); }
-  .pill--dark:hover { background: linear-gradient(135deg, rgba(86, 103, 148, .96), rgba(58, 76, 118, .88));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), inset 0 -1px 0 rgba(0, 0, 0, .14), 0 14px 28px -14px rgba(38, 52, 86, .85); }
-  .pill--light { background: linear-gradient(135deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .72)); box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgba(38, 52, 86, .5); }
-  .foot { background: radial-gradient(60vw 40vw at 88% -10%, rgba(143, 168, 216, .4), transparent 70%), radial-gradient(40vw 30vw at 0% 110%, rgba(230, 200, 138, .18), transparent 70%), var(--navy); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+  .pill { min-height: 44px; }
+  .pill--dark { background: linear-gradient(135deg, rgba(72,88,130,.94), rgba(48,64,102,.86)); box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 24px -14px rgba(38,52,86,.8); }
+  .pill--light { background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.66)); box-shadow: inset 0 1px 0 #fff, 0 8px 20px -14px rgba(38,52,86,.5); }
+  .foot { background: radial-gradient(60vw 40vw at 88% -10%, rgba(143,168,216,.4), transparent 70%), radial-gradient(40vw 30vw at 0% 110%, rgba(230,200,138,.18), transparent 70%), var(--navy); box-shadow: inset 0 1px 0 rgba(255,255,255,.25); }
+
+  /* dock nổi: trên cùng ở desktop, dưới đáy như tab bar iOS ở điện thoại */
+  .dock { position: fixed; z-index: 20; top: calc(14px + env(safe-area-inset-top,0px)); left: 50%;
+    display: flex; gap: 2px; padding: 5px; border-radius: 999px; white-space: nowrap;
+    opacity: 0; visibility: hidden; transform: translate(-50%,-16px) scale(.94);
+    transition: opacity .3s ease, transform .55s cubic-bezier(.34,1.56,.64,1), visibility 0s .3s; }
+  .dock.show { opacity: 1; visibility: visible; transform: translate(-50%,0); transition-delay: 0s; }
+  .dock a { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
+    font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .dock a:active { transform: scale(.92); }
+  .dock__lens { position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; opacity: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.55)); box-shadow: inset 0 1px 0 #fff, 0 6px 14px -8px rgba(38,52,86,.5);
+    transition: transform .55s cubic-bezier(.34,1.4,.64,1), width .45s ease, opacity .2s; }
+  .nav.refract, .dock.refract { backdrop-filter: var(--lens) blur(2px) saturate(1.8) brightness(1.06); }
 
   @media (max-width: 860px) {
     :root { --r: 32px; --nw: 170px; --nh: 84px; }
@@ -466,27 +479,6 @@
     .panel h3 { margin-bottom: 12px; }
     .stage__foot { margin-top: 24px; }
   }
-
-  /* ───────────── iOS 26 LIQUID GLASS: kính trong, viền sáng, khúc xạ ───────────── */
-  .card, .skill, .stat, .menu, .nav {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .05) 55%), rgba(150, 175, 225, .10);
-    -webkit-backdrop-filter: blur(7px) saturate(2) brightness(1.06); backdrop-filter: blur(7px) saturate(2) brightness(1.06);
-    border: 0;
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, .3),
-      inset 2px 2px 1px -1px rgba(255, 255, 255, .95),
-      inset -2px -2px 1px -1px rgba(255, 255, 255, .7),
-      inset 0 0 24px 2px rgba(255, 255, 255, .22),
-      0 12px 32px -12px rgba(38, 52, 86, .38);
-  }
-  .card::before, .skill::before, .stat::before, .menu::before, .nav::before {
-    padding: 1.5px;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 70%, rgba(255, 255, 255, .85));
-  }
-  .menu { background: linear-gradient(180deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .6)); }
-  .card.in:hover { background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, .12) 55%), rgba(150, 175, 225, .14); }
-  .pill--light { background: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(255, 255, 255, .62)); }
-  .pill--dark, .pill--light { -webkit-backdrop-filter: blur(6px) saturate(1.9); backdrop-filter: blur(6px) saturate(1.9); }
 
   /* ───────────── ANIMATION KIỂU iOS: lò xo + kính trượt theo chuột ───────────── */
   :root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
@@ -539,19 +531,79 @@
     .reveal, .about__head, .about__grid, .panel > * { opacity: 1; transform: none; filter: none; transition: none; }
     .panel, .panel[data-active="true"], .menu, .menu[data-open="true"], .track__fill, .pill .ico, .notch__btn .ico { transition: none; }
   }
+
+  .dock, .nav { isolation: isolate; }
+  @media (max-width: 860px) {
+    .dock { top: auto; bottom: calc(10px + env(safe-area-inset-bottom,0px)); width: calc(100% - 20px); max-width: 440px; justify-content: space-between; }
+    .dock a { flex: 1; padding: 0 4px; font-size: 12.5px; }
+    body { padding-bottom: env(safe-area-inset-bottom,0px); }
+    .foot { margin-bottom: 84px; }
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .dock, .dock.refract, .nav.refract { backdrop-filter: none; -webkit-backdrop-filter: none; background: #f4f5f8; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dock, .dock a, .dock__lens { transition: none; } }
+
+  /* ───────────── TYPOGRAPHY ───────────── */
+  body { line-height: 1.6; font-kerning: normal; }
+  h1, h2, h3 { text-wrap: balance; }
+  .title { font-size: clamp(48px, 5.6vw, 100px); font-weight: 700; letter-spacing: -.028em; line-height: 1.15; }
+  .title .ch { padding-block: .08em; background-image: linear-gradient(180deg, rgba(38,48,74,.96), rgba(52,70,108,.68)); }
+  .about__title, .sec__title { font-size: clamp(32px, 3.4vw, 46px); font-weight: 600; letter-spacing: -.022em; line-height: 1.2; }
+  .panel h3, .job__role { font-weight: 600; letter-spacing: -.018em; line-height: 1.3; }
+  .card__title, .skill__title, .chapter__title { font-weight: 600; letter-spacing: -.012em; }
+  .foot__title { font-weight: 700; letter-spacing: -.032em; line-height: 1.12; }
+  .notch__text strong { font-weight: 600; letter-spacing: -.01em; }
+  .panel p, .job__desc { line-height: 1.75; }
+  .aka__word { font-style: normal; font-size: 16px; font-weight: 400; }
+  .aka__alias { font-size: 15px; font-weight: 600; letter-spacing: .14em; }
+  .sec__meta, .job__date, .counter, .tags, .menu__act, .card__num, .chapter__num, .foot__eyebrow {
+    font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) {
+    .title { font-size: clamp(36px, 10vw, 76px); }
+    .chapter__title { font-size: 16px; }
+    .notch__text strong { font-size: 14px; }
+    .dock a { font-size: 12px; }
+  }
+
+  /* ───────────── LOGO ───────────── */
+  .logo { gap: 10px; min-height: 48px; padding: 5px 18px 5px 5px; border-radius: 999px;
+    font-size: 18px; font-weight: 700; letter-spacing: -.025em; line-height: 1; color: #26304a;
+    background: var(--g-fill); box-shadow: var(--g-edge), var(--g-shadow);
+    -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+    transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+  .logo:hover { transform: scale(1.04); }
+  .logo:active { transform: scale(.96); }
+  .logo__mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+    background: linear-gradient(145deg, #6f86bd, #34466c 60%, #232f4d);
+    box-shadow: inset 0 1px 1px rgba(255,255,255,.75), inset 0 -2px 4px rgba(0,0,0,.22), 0 4px 10px -4px rgba(38,52,86,.6); }
+  .logo__mark svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .logo__tail { transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+  .logo:hover .logo__tail { transform: translate(1.5px,1.5px); }
+  @media (max-width: 860px) { .logo { font-size: 16px; min-height: 44px; padding-right: 14px; } .logo__mark { width: 34px; height: 34px; } }
+  @media (prefers-reduced-motion: reduce) { .logo, .logo__tail { transition: none; } .logo:hover, .logo:active, .logo:hover .logo__tail { transform: none; } }
+  img.logo__mark { object-fit: cover; border: 2px solid #fff; box-shadow: 0 4px 10px -4px rgba(38,52,86,.6); }
 </style>
 </head>
 
 <body>
 
+<nav class="dock" id="dock" aria-label="Điều hướng nhanh">
+  <span class="dock__lens" aria-hidden="true"></span>
+  <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+</nav>
+
 <!-- ═════════════ HERO ═════════════ -->
 <header class="hero" id="top">
-  <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true">
+  <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="poster.jpg" aria-hidden="true">
     <source src="hero.mp4" type="video/mp4">
   </video>
 
   <div class="bar">
-    <a class="logo" href="#top">QUANLORD</a>
+    <a class="logo" href="#top" aria-label="Quanlord, về đầu trang">
+      <img class="logo__mark" src="avatar.jpg" alt="" width="38" height="38">
+      <span>Quanlord</span>
+    </a>
 
     <nav class="nav" aria-label="Menu chính">
       <a href="#about">About</a>
@@ -652,17 +704,17 @@
   </section>
 
   <section class="sec" id="projects" aria-labelledby="pt">
-    <div class="sec__head reveal"><h2 class="sec__title" id="pt">Selected Projects</h2><p class="sec__meta">20+ DELIVERED</p></div>
+    <div class="sec__head reveal"><h2 class="sec__title" id="pt">Selected Projects</h2><p class="sec__meta">20+ delivered</p></div>
     <div class="cards" id="cards"></div>
   </section>
 
   <section class="sec" id="skills" aria-labelledby="st">
-    <div class="sec__head reveal"><h2 class="sec__title" id="st">Skills &amp; Tech Stack</h2><p class="sec__meta">TOOLS I USE</p></div>
+    <div class="sec__head reveal"><h2 class="sec__title" id="st">Skills &amp; Tech Stack</h2><p class="sec__meta">Tools I use</p></div>
     <div class="skills" id="skillGrid"></div>
   </section>
 
   <section class="sec" id="experience" aria-labelledby="et">
-    <div class="sec__head reveal"><h2 class="sec__title" id="et">Experience</h2><p class="sec__meta">TIMELINE</p></div>
+    <div class="sec__head reveal"><h2 class="sec__title" id="et">Experience</h2><p class="sec__meta">Timeline</p></div>
     <div class="jobs" id="jobs"></div>
   </section>
 </main>
@@ -1119,6 +1171,66 @@ if (window.matchMedia("(hover: hover)").matches && !reduceMotion.matches) {
   window.addEventListener("pointerup", () => { if (shown) { set("--sx", 1); set("--sy", 1); } });
   nav.addEventListener("focusin", (e) => { const a = e.target.closest("a"); if (a) moveTo(a); });
   nav.addEventListener("focusout", (e) => { if (!nav.contains(e.relatedTarget)) hide(); });
+})();
+</script>
+
+<script>
+/* Dock: hiện sau hero, thấu kính trượt tới mục đang xem */
+(() => {
+  const dock = document.getElementById("dock"), lens = dock.querySelector(".dock__lens");
+  const links = [...dock.querySelectorAll("a")];
+  const secs = links.map((a) => document.querySelector(a.getAttribute("href")));
+  const hero = document.querySelector(".hero"), video = hero.querySelector("video");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let wait = false;
+  function update() {
+    wait = false;
+    dock.classList.toggle("show", scrollY > hero.offsetHeight * .6);
+    let on = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .5) on = i; });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = links.length - 1;
+    links.forEach((a, i) => i === on ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"));
+    lens.style.opacity = on < 0 ? 0 : 1;
+    if (on >= 0) { lens.style.width = links[on].offsetWidth + "px"; lens.style.transform = `translateX(${links[on].offsetLeft}px)`; }
+  }
+  const queue = () => { if (!wait) { wait = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+
+  /* tắt video khi khuất màn hình để đỡ tốn pin */
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !still.matches) video.play().catch(() => {});
+    else video.pause();
+  }).observe(hero);
+
+  /* khúc xạ viền kính: chỉ Chromium hỗ trợ backdrop-filter: url() */
+  if (!navigator.userAgentData?.brands.some((b) => b.brand === "Chromium")) return;
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("width", "0"); svg.setAttribute("height", "0"); svg.style.position = "absolute";
+  document.body.appendChild(svg);
+  [dock, document.querySelector(".nav")].forEach((el, n) => {
+    const f = document.createElementNS(NS, "filter");
+    f.id = "lg" + n; f.setAttribute("color-interpolation-filters", "sRGB");
+    f.innerHTML = '<feImage result="map" preserveAspectRatio="none"/><feDisplacementMap in="SourceGraphic" in2="map" scale="28" xChannelSelector="R" yChannelSelector="G"/>';
+    svg.appendChild(f);
+    new ResizeObserver(() => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      if (!w || !h) return;
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      const x = c.getContext("2d"), img = x.createImageData(w, h), r = h / 2, rim = Math.min(18, r);
+      for (let py = 0; py < h; py++) for (let px = 0; px < w; px++) {
+        const dx = px - Math.min(Math.max(px, r), w - r), dy = py - r, d = Math.hypot(dx, dy) || 1;
+        const k = Math.max(0, 1 - Math.max(0, r - d) / rim) ** 2, i = (py * w + px) * 4;
+        img.data.set([128 - dx / d * k * 127, 128 - dy / d * k * 127, 128, 255], i);
+      }
+      x.putImageData(img, 0, 0);
+      const map = f.firstChild;
+      map.setAttribute("href", c.toDataURL()); map.setAttribute("width", w); map.setAttribute("height", h);
+      el.style.setProperty("--lens", `url(#lg${n})`); el.classList.add("refract");
+    }).observe(el);
+  });
 })();
 </script>
 </body>
